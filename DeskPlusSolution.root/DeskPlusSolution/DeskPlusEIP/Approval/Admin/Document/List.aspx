@@ -20,10 +20,6 @@
             <!-- 페이지타이틀 //-->
             <h1><%=GetResource("ManageDoc")%></h1>
             <!-- 버튼 //-->
-            <select name="ddlGubun" id="ddlGubun" class="searchselect form-control">	            
-	            <option value="ListCom.aspx"><%=GetResource("FolderType1")%></option>
-                <option value="List.aspx" selected="selected">자사</option>
-            </select>
             <ul class="btn_right">                
                 <cc3:ClientSmartButton ID="cbtnDel" runat="server" BeginEndTag="li" class="btn btn-danger" />
             </ul>
@@ -40,7 +36,7 @@
                             <td width="240px" valign="top" style="vertical-align:top">
                                 <div class="incontent">
                                         <div class="cont">
-                                            <zeoAppFormTree:UCAppFormTreeScript ID="UCFormTreeScript1" runat="server" SetNodeSelect="onFormNodeSelect" UseSetFolder="2" UseAdmin="true" />
+                                            <zeoAppFormTree:UCAppFormTreeScript ID="UCFormTreeScript1" runat="server" SetNodeSelect="onFormNodeSelect" UseSetFolder="1" UseAdmin="true" />
                                         </div>
                                 </div>
                             </td>

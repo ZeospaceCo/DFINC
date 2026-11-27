@@ -19,10 +19,6 @@
             <!-- 페이지타이틀 //-->
             <h1><%=GetResource("ManageDoc")%></h1>
             <!-- 버튼 //-->
-            <select name="ddlGubun" id="ddlGubun" class="searchselect form-control">
-	            <option value="ListCom.aspx" selected="selected"><%=GetResource("FolderType1")%></option>
-	            <option value="List.aspx"><%=GetResource("FolderType2")%></option>
-            </select>
             <ul class="btn_right">                
                 <cc3:ClientSmartButton ID="cbtnDel" runat="server" BeginEndTag="li" class="btn btn-danger" />
             </ul>

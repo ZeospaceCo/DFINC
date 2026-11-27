@@ -79,9 +79,16 @@ ModSetting.SetMultiLang = function () {
 작성목적 : 폴더구분 선택
 ***************************************************/
 ModSetting.SelFolderType = function (_s) {
-    if (parseInt($("#ddlType").val()) > 2) {        // 1.공통 / 2.자사 / 3.연동 / 4.결재망
+    var folderType = $("#ddlType").val();
+    if (!folderType) {
         $(".trFolderInfo").hide();
-        $("#tbFolderID").val($("#ddlType").val());
+        return;
+    }
+
+    $("#ddlType option[value='']").prop("disabled", true);
+    if (parseInt(folderType) > 2) {
+        $(".trFolderInfo").hide();
+        $("#tbFolderID").val(folderType);
         $("#ctbFolderName").val("");
     } else {
         $(".trFolderInfo").show();
@@ -195,7 +202,7 @@ ModSetting.Confirm = function () {
     //특수문자(^) 체크
     if (!ModSetting.CheckChar()) { alert(R_MSG_SPECIALCHAR); return; }
 
-    if ($("#ddlType").val() == "1" || $("#ddlType").val() == "2") {
+    if ($("#ddlType").val() == "1") {
         validator.checkRequired("ctbFolderName", R_NeedFolderInfo2, true);
     }
     if (!validator.validate()) return;

@@ -36,7 +36,7 @@
                                     <td width="240px" valign="top" style="vertical-align:top;border-top:1px solid rgba(0,0,0,.1)">
                                         <div class="incontent">
                                              <div class="cont" style="padding-left: 3px; border-left: 1px solid rgba(0,0,0,.1); border-right: 1px solid rgba(0,0,0,.1); border-bottom: 1px solid rgba(0,0,0,.1);">
-                                                  <zeoAppFormTree:UCAppFormTreeScript ID="UCFormTreeScript1" runat="server" SetNodeSelect="onFormNodeSelect" UseActiveForm="false" UseSetFolder="1,2,3" UseAdmin="true" />
+                                                  <zeoAppFormTree:UCAppFormTreeScript ID="UCFormTreeScript1" runat="server" SetNodeSelect="onFormNodeSelect" UseActiveForm="false" UseSetFolder="1,3" UseAdmin="true" />
                                              </div>
                                         </div>
                                     </td>

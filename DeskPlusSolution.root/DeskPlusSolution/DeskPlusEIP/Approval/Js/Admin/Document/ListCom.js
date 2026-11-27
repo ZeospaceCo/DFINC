@@ -75,12 +75,6 @@ $(function () {
         });
 
 
-        //자사, 공통 페이지 이동
-        $("#ddlGubun").change(function (e) {
-            e.preventDefault();
-            location = $("#ddlGubun").val();
-        });
-
         //삭제
         $('#cbtnDel').click(function (e) {
             e.preventDefault();

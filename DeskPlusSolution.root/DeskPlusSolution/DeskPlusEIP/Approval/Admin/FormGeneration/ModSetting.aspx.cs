@@ -168,9 +168,17 @@ namespace Zeospace.DeskPlus.Approval.Web.Admin.FormGeneration
                 ctbFormNameZHTW.Text = fInfo.FormZhtw;
 
                 //대상폴더정보
-                ddlType.SelectedValue = fInfo.TypeInfo;
                 tbFolderID.Text = fInfo.FolderID.ToString();
-                ctbFolderName.Text = this.GetLangName(fInfo.NameBase, fInfo.NameKo, fInfo.NameEn, fInfo.NameJa, fInfo.NameJa, fInfo.NameZhcn, fInfo.NameZhtw, PreLang);
+                if (fInfo.TypeInfo == "2")
+                {
+                    ddlType.Items.Insert(0, new ListItem("-", ""));
+                    ddlType.SelectedValue = "";
+                }
+                else
+                {
+                    ddlType.SelectedValue = fInfo.TypeInfo;
+                    ctbFolderName.Text = this.GetLangName(fInfo.NameBase, fInfo.NameKo, fInfo.NameEn, fInfo.NameJa, fInfo.NameJa, fInfo.NameZhcn, fInfo.NameZhtw, PreLang);
+                }
                 //lbFolderPath.Text = this.GetLangName(fInfo.PathNameBase, fInfo.PathNameKo, fInfo.PathNameEn, fInfo.PathNameJa, fInfo.PathNameFr, fInfo.PathNameZhcn, fInfo.PathNameZhtw, PreLang);
 
                 //연계파일정보
@@ -289,11 +297,6 @@ namespace Zeospace.DeskPlus.Approval.Web.Admin.FormGeneration
                 if (listType1.Count > 0)
                 {
                     ddlType.Items.Add(new ListItem(resMng.GetString("FolderType1"), listType1[0].FolderID.ToString()));      //공통
-                }
-                List<BE.FolderInfo> listType2 = list.Where(x => x.TypeInfo.Equals("2")).ToList<BE.FolderInfo>();
-                if (listType2.Count > 0)
-                {
-                    ddlType.Items.Add(new ListItem(resMng.GetString("FolderType2"), listType2[0].FolderID.ToString()));      //자사
                 }
                 List<BE.FolderInfo> listType3 = list.Where(x => x.TypeInfo.Equals("3")).ToList<BE.FolderInfo>();
                 if (listType3.Count > 0)

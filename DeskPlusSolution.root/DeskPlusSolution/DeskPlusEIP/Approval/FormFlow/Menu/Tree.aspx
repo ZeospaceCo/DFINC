@@ -48,7 +48,7 @@
             <div class="accordion">
                 <div class="menu left-main-menu"><a href="#" onclick="" >1.<%=GetResource("Form2")%></a></div>
                 <div class="menusub">
-                    <zeoAppFormTree:UCAppFormTreeScript ID="UCFormTreeScript1" runat="server" SetNodeSelect="onFormNodeSelect" UseSetFolder="1,2" UseCheckBox="false" />
+                    <zeoAppFormTree:UCAppFormTreeScript ID="UCFormTreeScript1" runat="server" SetNodeSelect="onFormNodeSelect" UseSetFolder="1" UseCheckBox="false" />
                 </div>
 
                 <div class="menu left-main-menu"><a href="#" onclick="" >2.<%=GetResource("SelApprover")%></a></div>

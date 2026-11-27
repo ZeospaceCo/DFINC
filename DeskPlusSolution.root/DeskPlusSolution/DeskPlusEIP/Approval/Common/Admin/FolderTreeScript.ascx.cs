@@ -76,16 +76,13 @@ namespace Zeospace.DeskPlus.Approval.Web.Common.Admin
         /// </summary>
         private void CreateFolder()
         {
-            List<string> list = new List<string>();
-            if (TypeInfo.Equals(""))
+            string folderType = TypeInfo;
+            if (folderType == "2")
             {
-                list.Add("1");
-                list.Add("2");
+                return;
             }
-            else
-            {
-                list.Add(TypeInfo);
-            }
+
+            List<string> list = new List<string> { string.IsNullOrEmpty(folderType) ? "1" : folderType };
 
             DAL.Folder fDal = new DAL.Folder();
             DataSet ds = fDal.GetFolderList(CurrentUserInfo.CompanyID, "dsList", list, false);

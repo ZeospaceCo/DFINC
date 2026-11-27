@@ -60,7 +60,7 @@
         var R_MSG_ReceiveCarboncopy = "<%=GetResource("Receive") %>" + "/" + "<%=GetResource("Carboncopy") %>" + "<%=GetResource("Msg_ErrorUserNon") %>"; //수신참조정보
 
     </script>
-    <script type="text/javascript" src="/DeskPlusEIP/Approval/Js/Admin/FormGeneration/ModSetting.js"></script>
+    <script type="text/javascript" src="/DeskPlusEIP/Approval/Js/Admin/FormGeneration/ModSetting.js?v=1"></script>
     <script type="text/javascript">
         //JsCall("/DeskPlusEIP/Approval/Js/Admin/FormGeneration/ModSetting.js");
     </script>
