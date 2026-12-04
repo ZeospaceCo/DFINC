@@ -3159,4 +3159,103 @@
   <data name="MSG_DisuseDel" xml:space="preserve">
     <value>Documents in progress are permanently deleted and cannot be recovered.</value>
   </data>
+  <data name="FormRevisionTitle" xml:space="preserve">
+    <value>Document revision history</value>
+  </data>
+  <data name="FormRevisionAdd" xml:space="preserve">
+    <value>Add revision</value>
+  </data>
+  <data name="FormRevisionDate" xml:space="preserve">
+    <value>Revision date</value>
+  </data>
+  <data name="FormRevisionContents" xml:space="preserve">
+    <value>Revision details</value>
+  </data>
+  <data name="FormRevisionWriter" xml:space="preserve">
+    <value>Added by</value>
+  </data>
+  <data name="FormRevisionActions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="FormRevisionCount" xml:space="preserve">
+    <value>({0})</value>
+  </data>
+  <data name="FormRevisionFinishEditing" xml:space="preserve">
+    <value>Save or cancel the row you are editing first.</value>
+  </data>
+  <data name="FormRevisionConfirmDelete" xml:space="preserve">
+    <value>Delete this revision?</value>
+  </data>
+  <data name="FormRevisionContentsPlaceholder" xml:space="preserve">
+    <value>Enter the revision details.</value>
+  </data>
+  <data name="FormRevisionRemoveAttachment" xml:space="preserve">
+    <value>Remove attachment</value>
+  </data>
+  <data name="FormRevisionChooseFile" xml:space="preserve">
+    <value>Choose file</value>
+  </data>
+  <data name="FormRevisionChangeFile" xml:space="preserve">
+    <value>Change file</value>
+  </data>
+  <data name="FormRevisionAttachmentHint" xml:space="preserve">
+    <value>One PDF, PNG, or JPG (JPEG) file, up to 20 MB</value>
+  </data>
+  <data name="FormRevisionAttachmentConstraint" xml:space="preserve">
+    <value>Attach one PDF, PNG, or JPG (JPEG) file up to 20 MB.</value>
+  </data>
+  <data name="FormRevisionNumberRequired" xml:space="preserve">
+    <value>Enter the Rev No.</value>
+  </data>
+  <data name="FormRevisionDateRequired" xml:space="preserve">
+    <value>Enter the revision date.</value>
+  </data>
+  <data name="FormRevisionDateInvalid" xml:space="preserve">
+    <value>Enter a valid revision date in YYYY-MM-DD format.</value>
+  </data>
+  <data name="FormRevisionNumberLength" xml:space="preserve">
+    <value>Use no more than 50 characters for the Rev No.</value>
+  </data>
+  <data name="FormRevisionContentsLength" xml:space="preserve">
+    <value>Use no more than 2,000 characters for the revision details.</value>
+  </data>
+  <data name="FormRevisionCalendar" xml:space="preserve">
+    <value>Calendar</value>
+  </data>
+  <data name="FormRevisionLoading" xml:space="preserve">
+    <value>Loading revision history…</value>
+  </data>
+  <data name="FormRevisionRequestFailed" xml:space="preserve">
+    <value>Could not process the revision history. Try again in a moment.</value>
+  </data>
+  <data name="FormRevisionAdminRequired" xml:space="preserve">
+    <value>Administrator permission is required.</value>
+  </data>
+  <data name="FormRevisionUnsupportedRequest" xml:space="preserve">
+    <value>This request is not supported.</value>
+  </data>
+  <data name="FormRevisionRefreshAndRetry" xml:space="preserve">
+    <value>Refresh the page and try again.</value>
+  </data>
+  <data name="FormRevisionInvalidRecord" xml:space="preserve">
+    <value>Check the form or revision.</value>
+  </data>
+  <data name="FormRevisionAttachmentCount" xml:space="preserve">
+    <value>Only one attachment is allowed.</value>
+  </data>
+  <data name="FormRevisionInvalidFileName" xml:space="preserve">
+    <value>Check the file name.</value>
+  </data>
+  <data name="FormRevisionInvalidFileSize" xml:space="preserve">
+    <value>The attachment must be nonempty and no larger than 20 MB.</value>
+  </data>
+  <data name="FormRevisionInvalidFileType" xml:space="preserve">
+    <value>Only PDF, PNG, and JPG (JPEG) attachments are supported.</value>
+  </data>
+  <data name="FormRevisionAttachmentNotFound" xml:space="preserve">
+    <value>The attachment could not be found.</value>
+  </data>
+  <data name="FormRevisionChanged" xml:space="preserve">
+    <value>The revision history has changed. Refresh the page.</value>
+  </data>
 </root>

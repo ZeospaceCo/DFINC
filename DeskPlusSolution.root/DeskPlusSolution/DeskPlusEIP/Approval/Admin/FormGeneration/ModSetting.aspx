@@ -7,6 +7,76 @@
     <link rel="stylesheet" type="text/css" href="<%=BaseCssPath%>/DeskPlusEIPBase.css"/><link rel="stylesheet" type="text/css" href="<%=CssPath%>/DeskPlusEIPBase.css"/>
     <link rel="stylesheet" type="text/css" href="<%=BaseCssPath%>/Func_Approval.css"/><link rel="stylesheet" type="text/css" href="<%=CssPath%>/Func_Approval.css"/>
     <link rel="stylesheet" type="text/css" href="/DeskPlusEIP/Html/Js/JModal/DeskPlusModal.css" />
+    <link rel="stylesheet" type="text/css" href="<%=BaseCssPath%>/DatePick.css" /><link rel="stylesheet" type="text/css" href="<%=CssPath%>/DatePick.css" />
+    <style type="text/css">
+        .revision-history { margin-top: 20px; }
+        .revision-history .revision-toolbar {
+            display: flex;
+            float: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px 12px;
+            flex-wrap: wrap;
+            margin: 0 0 8px;
+            padding: 0;
+        }
+        .revision-history .revision-toolbar h2 { margin: 0; width: auto; }
+        .revision-toolbar .app_caption { padding: 0; }
+        .revision-table-scroll { overflow-x: auto; }
+        #revisionTable { display: table; width: 100%; min-width: 880px; table-layout: fixed; }
+        #revisionTable th, #revisionTable td { vertical-align: middle; }
+        #revisionRows td { padding: 7px 8px; }
+        #revisionTable .revision-wrap { overflow-wrap: anywhere; }
+        #revisionTable .revision-description { white-space: pre-wrap; }
+        #revisionEditor td { background-color: #f4f7fb; }
+        .revision-actions { display: flex; justify-content: center; gap: 4px; }
+        #revisionEditor .revision-input {
+            box-sizing: border-box;
+            width: 100%;
+            height: 30px;
+            margin: 0;
+            padding: 0 7px;
+            font: inherit;
+        }
+        #revisionEditor .revision-number { max-width: 56px; text-align: center; }
+        .revision-date { display: flex; align-items: center; gap: 4px; }
+        #revisionEditor .revision-date input { flex: 1 1 0; min-width: 0; }
+        .revision-history .revision-date .datepick-trigger {
+            flex: 0 0 30px;
+            width: 30px;
+            height: 30px;
+            padding: 0;
+            margin: 0;
+        }
+        .revision-date .datepick-trigger img { width: 14px; height: 14px; object-fit: contain; }
+        .revision-file-chooser { display: flex; align-items: center; gap: 4px 8px; }
+        .revision-file-chooser > .btn { flex-shrink: 0; white-space: nowrap; }
+        .revision-file-hint { color: #657184; font-size: 12px; line-height: 1.4; }
+        .revision-file-name { min-width: 0; }
+        .revision-file-download {
+            max-width: 100%;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+            text-align: inherit;
+            overflow-wrap: anywhere;
+            cursor: pointer;
+        }
+        .revision-file-download:hover { text-decoration: underline; }
+        .revision-file-remove {
+            flex-shrink: 0;
+            border: 0;
+            background: transparent;
+            color: inherit;
+            padding: 2px 4px;
+            font-size: 16px;
+            line-height: 1;
+            cursor: pointer;
+        }
+        #revisionStatus:empty { display: none; }
+    </style>
     <script type="text/javascript" src="/DeskPlusEIP/Html/Js/jQuery/jquery.js"></script>
     <script type="text/javascript" src="/DeskPlusEIP/Html/Js/jQuery/jquery.common.js"></script>   
     <script type='text/javascript' src='/DeskPlusEIP/Html/Js/jQuery/jquery.ui.all.js'></script>
@@ -34,6 +104,35 @@
         var SearchTermValue = "<%=SearchTermValue%>";
         var Order = "<%=Order%>";
         var FormID = "<%=FormID%>";
+        var RevisionUserName = "<%=HttpUtility.JavaScriptStringEncode(CurrentUserInfo.Name)%>";
+        var RevisionToken = "<%=RevisionToken%>";
+        var RevisionText = {
+            date: <%=HttpUtility.JavaScriptStringEncode(GetResource("FormRevisionDate"), true)%>,
+            contents: <%=HttpUtility.JavaScriptStringEncode(GetResource("FormRevisionContents"), true)%>,
+            attachment: <%=HttpUtility.JavaScriptStringEncode(GetResource("AttachName"), true)%>,
+            edit: <%=HttpUtility.JavaScriptStringEncode(GetResource("Btn_Edit"), true)%>,
+            remove: <%=HttpUtility.JavaScriptStringEncode(GetResource("Btn_Del"), true)%>,
+            save: <%=HttpUtility.JavaScriptStringEncode(GetResource("Btn_Save"), true)%>,
+            cancel: <%=HttpUtility.JavaScriptStringEncode(GetResource("Cancel"), true)%>,
+            count: <%=HttpUtility.JavaScriptStringEncode(GetResource("FormRevisionCount"), true)%>,
+            confirmDelete: <%=HttpUtility.JavaScriptStringEncode(GetResource("FormRevisionConfirmDelete"), true)%>,
+            finishEditing: <%=HttpUtility.JavaScriptStringEncode(GetResource("FormRevisionFinishEditing"), true)%>,
+            contentsPlaceholder: <%=HttpUtility.JavaScriptStringEncode(GetResource("FormRevisionContentsPlaceholder"), true)%>,
+            removeAttachment: <%=HttpUtility.JavaScriptStringEncode(GetResource("FormRevisionRemoveAttachment"), true)%>,
+            chooseFile: <%=HttpUtility.JavaScriptStringEncode(GetResource("FormRevisionChooseFile"), true)%>,
+            changeFile: <%=HttpUtility.JavaScriptStringEncode(GetResource("FormRevisionChangeFile"), true)%>,
+            attachmentHint: <%=HttpUtility.JavaScriptStringEncode(GetResource("FormRevisionAttachmentHint"), true)%>,
+            attachmentConstraint: <%=HttpUtility.JavaScriptStringEncode(GetResource("FormRevisionAttachmentConstraint"), true)%>,
+            numberRequired: <%=HttpUtility.JavaScriptStringEncode(GetResource("FormRevisionNumberRequired"), true)%>,
+            numberLength: <%=HttpUtility.JavaScriptStringEncode(GetResource("FormRevisionNumberLength"), true)%>,
+            dateRequired: <%=HttpUtility.JavaScriptStringEncode(GetResource("FormRevisionDateRequired"), true)%>,
+            dateInvalid: <%=HttpUtility.JavaScriptStringEncode(GetResource("FormRevisionDateInvalid"), true)%>,
+            contentsRequired: <%=HttpUtility.JavaScriptStringEncode(GetResource("NeedContents"), true)%>,
+            contentsLength: <%=HttpUtility.JavaScriptStringEncode(GetResource("FormRevisionContentsLength"), true)%>,
+            calendar: <%=HttpUtility.JavaScriptStringEncode(GetResource("FormRevisionCalendar"), true)%>,
+            loading: <%=HttpUtility.JavaScriptStringEncode(GetResource("FormRevisionLoading"), true)%>,
+            requestFailed: <%=HttpUtility.JavaScriptStringEncode(GetResource("FormRevisionRequestFailed"), true)%>
+        };
 
         var ImagePath = "<%=BaseImgPath%>";
         var PreLang = "<%=PreLang%>";
@@ -60,9 +159,10 @@
         var R_MSG_ReceiveCarboncopy = "<%=GetResource("Receive") %>" + "/" + "<%=GetResource("Carboncopy") %>" + "<%=GetResource("Msg_ErrorUserNon") %>"; //수신참조정보
 
     </script>
-    <script type="text/javascript" src="/DeskPlusEIP/Approval/Js/Admin/FormGeneration/ModSetting.js?v=1"></script>
+    <script type="text/javascript" src="/DeskPlusEIP/Html/Js/jQuery/jquery.ui.datepicker-<%=PreLangReal%>.js"></script>
+    <!--script type="text/javascript" src="/DeskPlusEIP/Approval/Js/Admin/FormGeneration/ModSetting.js"></!--script-->
     <script type="text/javascript">
-        //JsCall("/DeskPlusEIP/Approval/Js/Admin/FormGeneration/ModSetting.js");
+        JsCall("/DeskPlusEIP/Approval/Js/Admin/FormGeneration/ModSetting.js");
     </script>
 
 </head>
@@ -279,6 +379,32 @@
             </tbody>
             </table>
             <!-- 기타설정정보 끝 //-->
+            <section class="revision-history" aria-labelledby="revisionTitle">
+                <div class="layout_subbox revision-toolbar">
+                    <h2 id="revisionTitle"><%: GetResource("FormRevisionTitle") %> <span class="app_caption"><strong id="revisionCount"></strong></span></h2>
+                    <a id="btnRevisionAdd" class="btn disabled" role="button" aria-disabled="true" tabindex="-1">+ <%: GetResource("FormRevisionAdd") %></a>
+                </div>
+                <div class="revision-table-scroll">
+                    <table class="table_typeT" id="revisionTable" aria-labelledby="revisionTitle">
+                        <colgroup><col width="80px" /><col width="148px" /><col /><col width="28%" /><col width="112px" /><col width="144px" /></colgroup>
+                        <thead>
+                            <tr>
+                                <th scope="col" class="center">Rev No</th>
+                                <th scope="col" class="center"><%: GetResource("FormRevisionDate") %></th>
+                                <th scope="col" class="center"><%: GetResource("FormRevisionContents") %></th>
+                                <th scope="col" class="center"><%: GetResource("AttachName") %></th>
+                                <th scope="col" class="center"><%: GetResource("FormRevisionWriter") %></th>
+                                <th scope="col" class="center"><%: GetResource("FormRevisionActions") %></th>
+                            </tr>
+                        </thead>
+                        <tbody id="revisionEmpty">
+                            <tr><td colspan="6" class="center"><%: GetResource("NoContent") %></td></tr>
+                        </tbody>
+                        <tbody id="revisionRows"></tbody>
+                    </table>
+                </div>
+                <p id="revisionStatus" role="status"></p>
+            </section>
         </div>
 
     </div>

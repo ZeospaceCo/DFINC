@@ -3159,4 +3159,103 @@
   <data name="HomeReject" xml:space="preserve">
     <value>拒绝文件夹</value>
   </data>
+  <data name="FormRevisionTitle" xml:space="preserve">
+    <value>文档修订记录</value>
+  </data>
+  <data name="FormRevisionAdd" xml:space="preserve">
+    <value>添加修订</value>
+  </data>
+  <data name="FormRevisionDate" xml:space="preserve">
+    <value>修订日期</value>
+  </data>
+  <data name="FormRevisionContents" xml:space="preserve">
+    <value>修订内容</value>
+  </data>
+  <data name="FormRevisionWriter" xml:space="preserve">
+    <value>添加人</value>
+  </data>
+  <data name="FormRevisionActions" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="FormRevisionCount" xml:space="preserve">
+    <value>（{0}条）</value>
+  </data>
+  <data name="FormRevisionFinishEditing" xml:space="preserve">
+    <value>请先保存或取消正在编辑的行。</value>
+  </data>
+  <data name="FormRevisionConfirmDelete" xml:space="preserve">
+    <value>确定删除这条修订记录吗？</value>
+  </data>
+  <data name="FormRevisionContentsPlaceholder" xml:space="preserve">
+    <value>请输入修订内容。</value>
+  </data>
+  <data name="FormRevisionRemoveAttachment" xml:space="preserve">
+    <value>删除附件</value>
+  </data>
+  <data name="FormRevisionChooseFile" xml:space="preserve">
+    <value>选择文件</value>
+  </data>
+  <data name="FormRevisionChangeFile" xml:space="preserve">
+    <value>更换文件</value>
+  </data>
+  <data name="FormRevisionAttachmentHint" xml:space="preserve">
+    <value>一个 PDF、PNG 或 JPG（JPEG）文件，最大 20 MB</value>
+  </data>
+  <data name="FormRevisionAttachmentConstraint" xml:space="preserve">
+    <value>请添加一个不超过 20 MB 的 PDF、PNG 或 JPG（JPEG）文件。</value>
+  </data>
+  <data name="FormRevisionNumberRequired" xml:space="preserve">
+    <value>请输入 Rev No。</value>
+  </data>
+  <data name="FormRevisionDateRequired" xml:space="preserve">
+    <value>请输入修订日期。</value>
+  </data>
+  <data name="FormRevisionDateInvalid" xml:space="preserve">
+    <value>请输入 YYYY-MM-DD 格式的有效修订日期。</value>
+  </data>
+  <data name="FormRevisionNumberLength" xml:space="preserve">
+    <value>Rev No 不得超过 50 个字符。</value>
+  </data>
+  <data name="FormRevisionContentsLength" xml:space="preserve">
+    <value>内容不得超过 2,000 个字符。</value>
+  </data>
+  <data name="FormRevisionCalendar" xml:space="preserve">
+    <value>日历</value>
+  </data>
+  <data name="FormRevisionLoading" xml:space="preserve">
+    <value>正在加载修订记录…</value>
+  </data>
+  <data name="FormRevisionRequestFailed" xml:space="preserve">
+    <value>无法处理修订记录，请稍后重试。</value>
+  </data>
+  <data name="FormRevisionAdminRequired" xml:space="preserve">
+    <value>需要管理员权限。</value>
+  </data>
+  <data name="FormRevisionUnsupportedRequest" xml:space="preserve">
+    <value>不支持此请求。</value>
+  </data>
+  <data name="FormRevisionRefreshAndRetry" xml:space="preserve">
+    <value>请刷新页面后重试。</value>
+  </data>
+  <data name="FormRevisionInvalidRecord" xml:space="preserve">
+    <value>请检查表单或修订记录。</value>
+  </data>
+  <data name="FormRevisionAttachmentCount" xml:space="preserve">
+    <value>只能添加一个附件。</value>
+  </data>
+  <data name="FormRevisionInvalidFileName" xml:space="preserve">
+    <value>请检查文件名。</value>
+  </data>
+  <data name="FormRevisionInvalidFileSize" xml:space="preserve">
+    <value>附件不能为空，且不得超过 20 MB。</value>
+  </data>
+  <data name="FormRevisionInvalidFileType" xml:space="preserve">
+    <value>仅支持 PDF、PNG 和 JPG（JPEG）格式的附件。</value>
+  </data>
+  <data name="FormRevisionAttachmentNotFound" xml:space="preserve">
+    <value>找不到附件。</value>
+  </data>
+  <data name="FormRevisionChanged" xml:space="preserve">
+    <value>修订记录已更改，请刷新页面。</value>
+  </data>
 </root>

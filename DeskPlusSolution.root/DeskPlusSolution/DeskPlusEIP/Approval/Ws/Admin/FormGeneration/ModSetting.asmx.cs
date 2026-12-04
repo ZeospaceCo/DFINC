@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Services;
+using Zeospace.DeskPlus.Base.ApplicationFrameworks.Exceptions;
 using Zeospace.DeskPlus.Base.ApplicationFrameworks.Helper;
 using DateHelpers = Zeospace.DeskPlus.Base.ApplicationFrameworks.Helper.WebComponent.DateHelper;
 using System.Text.RegularExpressions;
@@ -46,6 +47,31 @@ namespace Zeospace.DeskPlus.Approval.Web.Ws.Admin.FormGeneration
         #endregion
 
         #region SET
+        [WebMethod(EnableSession = true)]
+        public List<Dictionary<string, object>> GetRevisions(string p)
+        {
+            ResourceName = "Zeospace.DeskPlus.Approval.Web.Resource.GlobalString.string";
+            AssemblyName = typeof(ModSetting).Assembly;
+            if (!IsAdmin) throw new UnauthorizedAccessException(GetResource("FormRevisionAdminRequired"));
+            SetDecryptString(p);
+            int formID = GetDecryptParam("formID", "0").ToNumber<int>();
+            if (formID <= 0)
+                throw new ArgumentException(GetResource("FormRevisionInvalidRecord"));
+
+            int companyID = CurrentUserInfo.CompanyID;
+            try
+            {
+                if (new DAL.Form().GetForm(companyID, formID).Count > 0)
+                    return new DAL.FormRevision().Get(companyID, formID);
+            }
+            catch (Exception ex)
+            {
+                AppException.WriteException($"FormRevision.GetRevisions (CompanyID={companyID}, FormID={formID}): {ex}");
+                throw;
+            }
+            throw new ArgumentException(GetResource("FormRevisionInvalidRecord"));
+        }
+
         
         #endregion
     }

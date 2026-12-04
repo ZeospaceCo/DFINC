@@ -3153,4 +3153,103 @@
   <data name="Msg_ErrBaseSameDoc" xml:space="preserve">
     <value>同じドキュメントは追加できません</value>
   </data>
+  <data name="FormRevisionTitle" xml:space="preserve">
+    <value>文書の改訂履歴</value>
+  </data>
+  <data name="FormRevisionAdd" xml:space="preserve">
+    <value>改訂を追加</value>
+  </data>
+  <data name="FormRevisionDate" xml:space="preserve">
+    <value>改訂日</value>
+  </data>
+  <data name="FormRevisionContents" xml:space="preserve">
+    <value>改訂内容</value>
+  </data>
+  <data name="FormRevisionWriter" xml:space="preserve">
+    <value>登録者</value>
+  </data>
+  <data name="FormRevisionActions" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="FormRevisionCount" xml:space="preserve">
+    <value>（{0}件）</value>
+  </data>
+  <data name="FormRevisionFinishEditing" xml:space="preserve">
+    <value>編集中の行を先に保存するか、編集をキャンセルしてください。</value>
+  </data>
+  <data name="FormRevisionConfirmDelete" xml:space="preserve">
+    <value>この改訂履歴を削除しますか？</value>
+  </data>
+  <data name="FormRevisionContentsPlaceholder" xml:space="preserve">
+    <value>改訂内容を入力してください。</value>
+  </data>
+  <data name="FormRevisionRemoveAttachment" xml:space="preserve">
+    <value>添付ファイルを削除</value>
+  </data>
+  <data name="FormRevisionChooseFile" xml:space="preserve">
+    <value>ファイルを選択</value>
+  </data>
+  <data name="FormRevisionChangeFile" xml:space="preserve">
+    <value>ファイルを変更</value>
+  </data>
+  <data name="FormRevisionAttachmentHint" xml:space="preserve">
+    <value>PDF、PNG、JPG（JPEG）ファイル1件、最大20 MB</value>
+  </data>
+  <data name="FormRevisionAttachmentConstraint" xml:space="preserve">
+    <value>20 MB以下のPDF、PNG、JPG（JPEG）ファイルを1件添付できます。</value>
+  </data>
+  <data name="FormRevisionNumberRequired" xml:space="preserve">
+    <value>Rev Noを入力してください。</value>
+  </data>
+  <data name="FormRevisionDateRequired" xml:space="preserve">
+    <value>改訂日を入力してください。</value>
+  </data>
+  <data name="FormRevisionDateInvalid" xml:space="preserve">
+    <value>有効な改訂日をYYYY-MM-DD形式で入力してください。</value>
+  </data>
+  <data name="FormRevisionNumberLength" xml:space="preserve">
+    <value>Rev Noは50文字以内で入力してください。</value>
+  </data>
+  <data name="FormRevisionContentsLength" xml:space="preserve">
+    <value>内容は2,000文字以内で入力してください。</value>
+  </data>
+  <data name="FormRevisionCalendar" xml:space="preserve">
+    <value>カレンダー</value>
+  </data>
+  <data name="FormRevisionLoading" xml:space="preserve">
+    <value>改訂履歴を読み込んでいます。</value>
+  </data>
+  <data name="FormRevisionRequestFailed" xml:space="preserve">
+    <value>改訂履歴を処理できませんでした。しばらくしてから再試行してください。</value>
+  </data>
+  <data name="FormRevisionAdminRequired" xml:space="preserve">
+    <value>管理者権限が必要です。</value>
+  </data>
+  <data name="FormRevisionUnsupportedRequest" xml:space="preserve">
+    <value>このリクエストはサポートされていません。</value>
+  </data>
+  <data name="FormRevisionRefreshAndRetry" xml:space="preserve">
+    <value>ページを再読み込みしてから再試行してください。</value>
+  </data>
+  <data name="FormRevisionInvalidRecord" xml:space="preserve">
+    <value>フォームまたは改訂履歴を確認してください。</value>
+  </data>
+  <data name="FormRevisionAttachmentCount" xml:space="preserve">
+    <value>添付できるファイルは1件のみです。</value>
+  </data>
+  <data name="FormRevisionInvalidFileName" xml:space="preserve">
+    <value>ファイル名を確認してください。</value>
+  </data>
+  <data name="FormRevisionInvalidFileSize" xml:space="preserve">
+    <value>空のファイルは添付できません。20 MB以下のファイルを選択してください。</value>
+  </data>
+  <data name="FormRevisionInvalidFileType" xml:space="preserve">
+    <value>PDF、PNG、JPG（JPEG）形式のファイルのみ添付できます。</value>
+  </data>
+  <data name="FormRevisionAttachmentNotFound" xml:space="preserve">
+    <value>添付ファイルが見つかりません。</value>
+  </data>
+  <data name="FormRevisionChanged" xml:space="preserve">
+    <value>改訂履歴が変更されました。ページを再読み込みしてください。</value>
+  </data>
 </root>
