@@ -2763,11 +2763,14 @@
     <Content Include="Js\Site\Auth\SendPassword.js" />
     <Content Include="Legacy\Basic.aspx" />
     <Content Include="Legacy\Basic_Complete.aspx" />
+    <Content Include="Legacy\Claim.aspx" />
     <Content Include="Legacy\ExpenseReport.aspx" />
     <Content Include="Legacy\ExpenseReport_Cancel.aspx" />
     <Content Include="Legacy\ExpenseReport_Complete.aspx" />
     <Content Include="Legacy\HoliDay.aspx" />
     <Content Include="Legacy\HoliDay_Complete.aspx" />
+    <Content Include="Legacy\Purchase.aspx" />
+    <Content Include="Legacy\TraningCost.aspx" />
     <Content Include="Legacy\Work.aspx" />
     <Content Include="Legacy\Working.aspx" />
     <Content Include="Legacy\Working_Complete.aspx" />
