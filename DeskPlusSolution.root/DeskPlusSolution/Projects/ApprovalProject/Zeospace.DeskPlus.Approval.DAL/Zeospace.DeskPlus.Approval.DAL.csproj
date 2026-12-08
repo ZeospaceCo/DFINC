@@ -93,6 +93,7 @@
     <Compile Include="FolderStatusAll.cs" />
     <Compile Include="FolderViewAuthority.cs" />
     <Compile Include="Form.cs" />
+    <Compile Include="FormRevision.cs" />
     <Compile Include="FormAppointer.cs" />
     <Compile Include="FormSeq.cs" />
     <Compile Include="ForwardDocument.cs" />

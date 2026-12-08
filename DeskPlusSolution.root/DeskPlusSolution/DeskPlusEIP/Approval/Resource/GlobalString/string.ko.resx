@@ -3159,4 +3159,103 @@
   <data name="MSG_DisuseDel" xml:space="preserve">
     <value>진행중인 문서는 영구 삭제되어 복구 불가 합니다.</value>
   </data>
+  <data name="FormRevisionTitle" xml:space="preserve">
+    <value>문서 개정 이력</value>
+  </data>
+  <data name="FormRevisionAdd" xml:space="preserve">
+    <value>이력 추가</value>
+  </data>
+  <data name="FormRevisionDate" xml:space="preserve">
+    <value>개정일</value>
+  </data>
+  <data name="FormRevisionContents" xml:space="preserve">
+    <value>개정 내용</value>
+  </data>
+  <data name="FormRevisionWriter" xml:space="preserve">
+    <value>등록자</value>
+  </data>
+  <data name="FormRevisionActions" xml:space="preserve">
+    <value>관리</value>
+  </data>
+  <data name="FormRevisionCount" xml:space="preserve">
+    <value>({0}건)</value>
+  </data>
+  <data name="FormRevisionFinishEditing" xml:space="preserve">
+    <value>편집 중인 행을 먼저 저장하거나 취소하세요</value>
+  </data>
+  <data name="FormRevisionConfirmDelete" xml:space="preserve">
+    <value>이 개정 이력을 삭제하시겠습니까?</value>
+  </data>
+  <data name="FormRevisionContentsPlaceholder" xml:space="preserve">
+    <value>개정 내용을 입력하세요.</value>
+  </data>
+  <data name="FormRevisionRemoveAttachment" xml:space="preserve">
+    <value>첨부파일 삭제</value>
+  </data>
+  <data name="FormRevisionChooseFile" xml:space="preserve">
+    <value>파일 선택</value>
+  </data>
+  <data name="FormRevisionChangeFile" xml:space="preserve">
+    <value>파일변경</value>
+  </data>
+  <data name="FormRevisionAttachmentHint" xml:space="preserve">
+    <value>PDF·PNG·JPG(JPEG) 1개, 최대 20MB</value>
+  </data>
+  <data name="FormRevisionAttachmentConstraint" xml:space="preserve">
+    <value>PDF, PNG, JPG(JPEG) 파일 1개를 최대 20MB까지 첨부할 수 있습니다.</value>
+  </data>
+  <data name="FormRevisionNumberRequired" xml:space="preserve">
+    <value>Rev No를 입력해 주세요.</value>
+  </data>
+  <data name="FormRevisionDateRequired" xml:space="preserve">
+    <value>개정일을 입력해 주세요.</value>
+  </data>
+  <data name="FormRevisionDateInvalid" xml:space="preserve">
+    <value>올바른 개정일을 YYYY-MM-DD 형식으로 입력해 주세요.</value>
+  </data>
+  <data name="FormRevisionNumberLength" xml:space="preserve">
+    <value>Rev No는 50자 이내로 입력해 주세요.</value>
+  </data>
+  <data name="FormRevisionContentsLength" xml:space="preserve">
+    <value>내용은 2,000자 이내로 입력해 주세요.</value>
+  </data>
+  <data name="FormRevisionCalendar" xml:space="preserve">
+    <value>달력</value>
+  </data>
+  <data name="FormRevisionLoading" xml:space="preserve">
+    <value>개정 이력을 불러오는 중입니다.</value>
+  </data>
+  <data name="FormRevisionRequestFailed" xml:space="preserve">
+    <value>개정 이력을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요.</value>
+  </data>
+  <data name="FormRevisionAdminRequired" xml:space="preserve">
+    <value>관리자 권한이 필요합니다.</value>
+  </data>
+  <data name="FormRevisionUnsupportedRequest" xml:space="preserve">
+    <value>지원하지 않는 요청입니다.</value>
+  </data>
+  <data name="FormRevisionRefreshAndRetry" xml:space="preserve">
+    <value>페이지를 새로고침한 후 다시 시도해 주세요.</value>
+  </data>
+  <data name="FormRevisionInvalidRecord" xml:space="preserve">
+    <value>양식 또는 개정 이력을 확인해 주세요.</value>
+  </data>
+  <data name="FormRevisionAttachmentCount" xml:space="preserve">
+    <value>첨부파일은 1개만 등록할 수 있습니다.</value>
+  </data>
+  <data name="FormRevisionInvalidFileName" xml:space="preserve">
+    <value>파일명을 확인해 주세요.</value>
+  </data>
+  <data name="FormRevisionInvalidFileSize" xml:space="preserve">
+    <value>첨부파일은 빈 파일을 제외하고 최대 20MB까지 등록할 수 있습니다.</value>
+  </data>
+  <data name="FormRevisionInvalidFileType" xml:space="preserve">
+    <value>PDF, PNG, JPG(JPEG) 형식의 파일만 첨부할 수 있습니다.</value>
+  </data>
+  <data name="FormRevisionAttachmentNotFound" xml:space="preserve">
+    <value>첨부파일을 찾을 수 없습니다.</value>
+  </data>
+  <data name="FormRevisionChanged" xml:space="preserve">
+    <value>개정 이력이 변경되었습니다. 페이지를 새로고침해 주세요.</value>
+  </data>
 </root>

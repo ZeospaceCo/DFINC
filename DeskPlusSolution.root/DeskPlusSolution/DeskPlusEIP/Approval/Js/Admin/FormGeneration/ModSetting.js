@@ -4,6 +4,272 @@ var ZQZCArray = [];
 var ZQZCRow = "";
 var ZQZCRowMax = 0;
 
+ModSetting.Revisions = {
+    rows: [],
+    busy: false,
+    ready: false,
+    // Increment strings directly so long numeric revisions do not lose precision.
+    Next: function (value) {
+        if (value === null) return 'A';
+        value = $.trim(value);
+        var numeric = /^[0-9]+$/.test(value);
+        if (!numeric && !/^[A-Za-z]+$/.test(value)) return '';
+        var chars = value.toUpperCase().split('');
+        for (var i = chars.length - 1; i >= 0; i--) {
+            if (chars[i] == (numeric ? '9' : 'Z')) chars[i] = numeric ? '0' : 'A';
+            else {
+                chars[i] = String.fromCharCode(chars[i].charCodeAt(0) + 1);
+                return chars.join('');
+            }
+        }
+        return (numeric ? '1' : 'A') + chars.join('');
+    },
+    IsValidDate: function (value) {
+        var parts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+        if (!parts || parts[1] === '0000') return false;
+        var year = Number(parts[1]), month = Number(parts[2]), day = Number(parts[3]);
+        var date = new Date(0);
+        date.setUTCFullYear(year, month - 1, day);
+        return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
+    },
+    Init: function () {
+        var self = this;
+        $('.revision-history').on('keydown', 'a[role="button"]', function (e) {
+            if (e.which !== 13 && e.which !== 32) return;
+            e.preventDefault();
+            if (this.getAttribute('aria-disabled') !== 'true') this.click();
+        });
+        $('#btnRevisionAdd').click(function (e) {
+            e.preventDefault();
+            if (this.getAttribute('aria-disabled') === 'true') return;
+            if (self.busy || $('#revisionEditor').length) return;
+            if (self.ready) self.Edit(null);
+            else self.Load(true);
+        });
+        self.Load();
+    },
+    SetAddEnabled: function (enabled) {
+        $('#btnRevisionAdd').toggleClass('disabled', !enabled)
+            .attr({ 'aria-disabled': enabled ? 'false' : 'true', tabindex: enabled ? 0 : -1 });
+    },
+    Request: function (method, values, success, file) {
+        var self = this;
+        self.busy = true;
+        ParamArray = values;
+        CallEncrypt(CallGetParam());
+        var save = method == 'SaveRevision', data = JSON.stringify({ p: GetEncryptValue });
+        if (save) {
+            data = new FormData();
+            $.each(values, function (key, value) { data.append(key, value); });
+            data.append('token', RevisionToken);
+            if (file) data.append('file', file);
+        }
+        return $.ajax({
+            type: 'POST', url: save ? '/DeskPlusEIP/Approval/Admin/FormGeneration/RevisionFile.ashx'
+                : '/DeskPlusEIP/Approval/Ws/Admin/FormGeneration/ModSetting.asmx/' + method,
+            contentType: save ? false : 'application/json; charset=utf-8', dataType: 'json',
+            processData: false, data: data,
+            timeout: save ? 0 : 15000,
+            success: function (data) { self.busy = false; success(save ? data : data.d); },
+            error: function (xhr) {
+                self.busy = false;
+                var message = RevisionText.requestFailed;
+                try { message = JSON.parse(xhr.responseText).message || message; } catch (ignore) { }
+                $('#revisionStatus').text(message);
+            }
+        });
+    },
+    Load: function (addAfterLoad) {
+        var self = this, status = $('#revisionStatus');
+        self.ready = false;
+        self.SetAddEnabled(false);
+        $('#revisionEmpty').hide();
+        status.text(RevisionText.loading);
+        self.Request('GetRevisions', { formID: FormID }, function (rows) {
+            if (!$.isArray(rows)) {
+                status.text(RevisionText.requestFailed);
+                self.SetAddEnabled(true);
+                return;
+            }
+            self.rows = rows;
+            self.ready = true;
+            status.text('');
+            self.Render();
+            if (addAfterLoad) self.Edit(null);
+        }).fail(function () {
+            self.SetAddEnabled(true);
+        });
+    },
+    Button: function (label, action) {
+        return $('<a class="btn" role="button" tabindex="0"></a>').text(label).click(function (e) {
+            e.preventDefault();
+            action();
+        });
+    },
+    CanChangeRow: function () {
+        if ($('#revisionEditor').length) {
+            alert(RevisionText.finishEditing);
+            return false;
+        }
+        return !this.busy;
+    },
+    ScrollToBottom: function (row) {
+        var page = document.scrollingElement || document.documentElement;
+        for (var container = row.parentElement; container; container = container.parentElement) {
+            if (container === page || (container.scrollHeight > container.clientHeight &&
+                /^(auto|scroll|overlay)$/.test(window.getComputedStyle(container).overflowY))) {
+                container.scrollTop = container.scrollHeight;
+            }
+        }
+    },
+    Attachment: function (item) {
+        var cell = $('<span></span>');
+        if (!item || !item.fileName) return cell.text('-');
+        var name = $('<span></span>');
+        if (item.id) {
+            name = $('<button type="button" class="revision-file-download"></button>').click(function () {
+                window.location.href = '/DeskPlusEIP/Approval/Admin/FormGeneration/RevisionFile.ashx?formID=' +
+                    encodeURIComponent(FormID) + '&id=' + encodeURIComponent(item.id);
+            });
+        }
+        name.text(item.fileName).appendTo(cell);
+        $('<span class="app_subtxt"></span>').text(' (' + (item.fileSize / 1024).toFixed(1) + ' KB)').appendTo(cell);
+        return cell;
+    },
+    Render: function () {
+        var self = this, body = $('#revisionRows').empty();
+        $('#revisionCount').text(RevisionText.count.replace('{0}', self.rows.length));
+        self.SetAddEnabled(true);
+        $('#revisionEmpty').toggle(self.rows.length === 0);
+        $.each(self.rows, function (_, item) {
+            var row = $('<tr></tr>').appendTo(body);
+            $('<td class="center"></td>').text(item.revNo).appendTo(row);
+            $('<td class="center"></td>').text(item.date).appendTo(row);
+            $('<td class="revision-wrap revision-description"></td>').text(item.contents).appendTo(row);
+            $('<td class="center revision-wrap"></td>').append(self.Attachment(item)).appendTo(row);
+            $('<td class="center"></td>').text(item.creator).appendTo(row);
+            var actions = $('<div class="revision-actions"></div>').appendTo($('<td></td>').appendTo(row));
+            self.Button(RevisionText.edit, function () {
+                if (self.CanChangeRow()) self.Edit(item, row);
+            }).appendTo(actions);
+            self.Button(RevisionText.remove, function () {
+                if (self.CanChangeRow() && confirm(RevisionText.confirmDelete)) {
+                    self.Request('SaveRevision', { formID: FormID, id: item.id, 'delete': '1' }, function () { self.Load(); });
+                }
+            }).addClass('btn-danger').appendTo(actions);
+        });
+    },
+    Edit: function (item, original) {
+        var self = this, now = new Date();
+        function pad(n) { return n < 10 ? '0' + n : String(n); }
+        function showFieldError(field, message) {
+            alert(message);
+            field.focus();
+        }
+        var row = $('<tr id="revisionEditor"></tr>');
+        self.SetAddEnabled(false);
+        $('#revisionEmpty').hide();
+        if (original) original.hide().after(row); else row.appendTo('#revisionRows');
+        var rev = $('<input type="text" maxlength="50" aria-label="Rev No" class="revision-input revision-number" />')
+            .val(item ? item.revNo : self.Next(self.rows.length ? self.rows[self.rows.length - 1].revNo : null));
+        var date = $('<input type="text" maxlength="10" class="revision-input" />')
+            .attr('aria-label', RevisionText.date)
+            .val(item ? item.date : now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()));
+        var contents = $('<input type="text" maxlength="2000" class="revision-input" />')
+            .attr({ 'aria-label': RevisionText.contents, placeholder: RevisionText.contentsPlaceholder })
+            .val(item ? item.contents : '');
+        $('<td class="center"></td>').append(rev).appendTo(row);
+        var dateField = $('<div class="revision-date"></div>').append(date).appendTo($('<td></td>').appendTo(row));
+        $('<td></td>').append(contents).appendTo(row);
+        var fileCell = $('<td class="revision-wrap"></td>').appendTo(row);
+        var storedFile = item && item.fileName ? item : null;
+        var removeStoredFile = false;
+        var fileInput = $('<input type="file" accept=".pdf,.png,.jpg,.jpeg" />')
+            .attr('aria-label', RevisionText.attachment).hide().appendTo(fileCell);
+        var fileChooser = $('<div class="revision-file-chooser"></div>').appendTo(fileCell);
+        var chooseFile = self.Button(RevisionText.chooseFile, function () {
+            if (!self.busy) fileInput[0].click();
+        }).appendTo(fileChooser);
+        var fileHint = $('<span id="revisionFileHint" class="revision-file-hint"></span>')
+            .text(RevisionText.attachmentHint).appendTo(fileChooser);
+        var fileName = $('<span class="revision-file-name" aria-live="polite"></span>').appendTo(fileChooser);
+        var removeFile = $('<button type="button" class="revision-file-remove">×</button>')
+            .attr({ 'aria-label': RevisionText.removeAttachment, title: RevisionText.removeAttachment })
+            .click(function () {
+                if (self.busy) return;
+                fileInput.val('');
+                removeStoredFile = !!storedFile;
+                updateFilePreview();
+                chooseFile.focus();
+            }).appendTo(fileChooser);
+
+        function updateFilePreview() {
+            var selected = fileInput[0].files[0];
+            var attachment = removeStoredFile ? null : storedFile;
+            if (selected) {
+                attachment = { fileName: selected.name, fileSize: selected.size };
+            }
+            chooseFile.text(attachment ? RevisionText.changeFile : RevisionText.chooseFile);
+            if (attachment) chooseFile.removeAttr('aria-describedby');
+            else chooseFile.attr('aria-describedby', 'revisionFileHint');
+            fileHint.toggle(!attachment);
+            fileName.empty().toggle(!!attachment);
+            if (attachment) fileName.append(self.Attachment(attachment));
+            removeFile.toggle(!!attachment);
+        }
+
+        fileInput.change(function () {
+            if (this.files.length) removeStoredFile = false;
+            updateFilePreview();
+        });
+        updateFilePreview();
+        $('<td class="center"></td>').text(item ? item.creator : RevisionUserName).appendTo(row);
+        var actions = $('<div class="revision-actions"></div>').appendTo($('<td></td>').appendTo(row));
+        self.Button(RevisionText.save, function () {
+            if (self.busy) return;
+            var revNo = $.trim(rev.val()), revisionDate = $.trim(date.val()), details = $.trim(contents.val());
+            if (!revNo) return showFieldError(rev, RevisionText.numberRequired);
+            if (revNo.length > rev[0].maxLength) return showFieldError(rev, RevisionText.numberLength);
+            if (!revisionDate) return showFieldError(date, RevisionText.dateRequired);
+            if (!self.IsValidDate(revisionDate)) return showFieldError(date, RevisionText.dateInvalid);
+            if (!details) return showFieldError(contents, RevisionText.contentsRequired);
+            if (details.length > contents[0].maxLength) return showFieldError(contents, RevisionText.contentsLength);
+            var file = fileInput[0].files[0];
+            if (file && (!/\.(pdf|png|jpe?g)$/i.test(file.name) || !file.size || file.size > 20 * 1024 * 1024)) {
+                alert(RevisionText.attachmentConstraint); return;
+            }
+            self.Request('SaveRevision', { formID: FormID, id: item ? item.id : 0,
+                revNo: revNo, date: revisionDate, contents: details, 'delete': '0',
+                removeFile: removeStoredFile ? '1' : '0' }, function () {
+                    date.datepick('hide', 0).datepick('destroy');
+                    row.remove();
+                    self.Load();
+                }, file);
+        }).addClass('btn-secondary').appendTo(actions);
+        self.Button(RevisionText.cancel, function () {
+            if (self.busy) return;
+            date.datepick('hide', 0).datepick('destroy');
+            self.Render();
+        }).appendTo(actions);
+        date.datepick($.extend({}, $.datepicker.regional[PreLangReal] || $.datepicker.regional[PreLang], {
+            dateFormat: 'yy-mm-dd', showOn: 'both', duration: 0, buttonText: RevisionText.calendar,
+            buttonImage: ImagePath + '/Icon/calendar.gif'
+        }));
+        dateField.find('.datepick-trigger').addClass('btn')
+            .attr({ 'aria-label': RevisionText.calendar, title: RevisionText.calendar });
+        (item ? rev : contents).focus();
+        if (!item) {
+            window.requestAnimationFrame(function () {
+                if ($.contains(document, row[0])) self.ScrollToBottom(row[0]);
+            });
+        }
+    }
+};
+
+$(function () {
+    ModSetting.Revisions.Init();
+});
+
 $(function () {
     $(document).ready(function () {
 

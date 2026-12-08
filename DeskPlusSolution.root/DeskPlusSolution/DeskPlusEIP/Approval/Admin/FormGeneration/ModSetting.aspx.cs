@@ -25,6 +25,14 @@ namespace Zeospace.DeskPlus.Approval.Web.Admin.FormGeneration
         public int ZCCount = 0;
         public int ZPCount = 0;
         public string Contents = string.Empty; //내용
+        public string RevisionToken
+        {
+            get
+            {
+                if (Session["FormRevisionToken"] == null) Session["FormRevisionToken"] = Guid.NewGuid().ToString("N");
+                return (string)Session["FormRevisionToken"];
+            }
+        }
         #endregion
 
         #region Page Process (페이지 처리)
