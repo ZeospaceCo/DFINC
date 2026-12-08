@@ -204,8 +204,8 @@
                         <td>
                             <cc3:ClientSmartTextBox runat="server" ID="ClientSmartTextBox1" Width="100px" InputMode="None" class="searchtext"></cc3:ClientSmartTextBox>
                         </td>
-                        <th>OTP사용</th>
-                        <td><span class="aLeft"><asp:CheckBox ID="cbxOTPYN" runat="server" />&nbsp;&nbsp;</span> <cc3:ClientSmartButton ID="cbtnOTP" runat="server" BeginEndTag="li" /></td>
+                        <th style="background-color:White"><div style="display:none">OTP사용</div></th>
+                        <td><div style="display:none"><span class="aLeft"><asp:CheckBox ID="cbxOTPYN" runat="server" />&nbsp;&nbsp;</span> <cc3:ClientSmartButton ID="cbtnOTP" runat="server" BeginEndTag="li" /></div></td>
                     </tr>
                     <tr>                        
                         <th>SNS &nbsp;<a id="cbtnSNS"><img src="<%=BaseImgPath%>/Icon/ico_add.gif" alt="" /></a></th>
