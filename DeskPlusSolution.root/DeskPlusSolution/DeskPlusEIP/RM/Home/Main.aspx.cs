@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
@@ -59,7 +60,7 @@ namespace Zeospace.DeskPlus.RM.Web.Home
         {
             LoadParam();
             SetStartEndTime();
-            LoadUseRM();
+            LoadResourceList();
             LoadList();
             //SolarCustomDays();
             //LunarCustomDays();
@@ -145,275 +146,56 @@ namespace Zeospace.DeskPlus.RM.Web.Home
         }
 
         /// <summary>
-        /// 지난 3개월 예약순위 자원
+        /// 홈 화면에 자원 목록 표시
         /// </summary>
-        private void LoadUseRM()
+        private void LoadResourceList()
         {
-            string tmpWeContent1 = String.Empty;
-            string tmpWeContent2 = String.Empty;
-            string tmpWeContent3 = String.Empty;
-            string tmpWeContent4 = String.Empty;
+            string[] iconClasses =
+            {
+                "fa-building", "fa-address-book", "fa-calendar", "fa-car", "fa-comments",
+                "fa-fax", "fa-desktop", "fa-microphone", "fa-print"
+            };
+            string managerLabel = HttpUtility.HtmlEncode(this.resMng.GetString("Manager"));
+            string reserveLabel = HttpUtility.HtmlEncode(this.resMng.GetString("IconReserve"));
+            var content = new StringBuilder();
 
             DAL.Reverse dal = new DAL.Reverse();
-            var dtr = dal.GetWeUseList(CurrentUserInfo.CompanyID);
-
-            int tmpCnt = 0;
-
-            if (dtr != null)
+            using (var resources = dal.GetWeUseList(CurrentUserInfo.CompanyID))
             {
-                if (dtr.HasRows)
+                if (resources != null)
                 {
-                    while (dtr.Read())
+                    while (resources.Read())
                     {
-                        tmpCnt += 1;
-                        string tmpTitle = dtr["Title"].ToString().ToReverseXSS();
-                        if (tmpTitle.Length > 8)
+                        string listId = HttpUtility.JavaScriptStringEncode(resources["ListID"].ToString());
+                        string title = HttpUtility.HtmlEncode(resources["Title"].ToString().ToReverseXSS());
+                        string[] names = resources["MManyName"].ToString().Split('|');
+                        string managerName = names.Length == 7
+                            ? this.GetLangName(names[0], names[1], names[2], names[3], names[4], names[5], names[6], PreLang)
+                            : string.Empty;
+
+                        content.Append("<li><a href=\"#\" onclick=\"Main.Add('")
+                               .Append(HttpUtility.HtmlAttributeEncode(listId))
+                               .Append("'); return false;\">");
+
+                        int iconNumber;
+                        if (int.TryParse(resources["IconName"].ToString(), out iconNumber) &&
+                            iconNumber >= 1 && iconNumber <= iconClasses.Length)
                         {
-                            tmpTitle = tmpTitle.Substring(0, 8) + "..";
+                            content.Append("<i class=\"fa ")
+                                   .Append(iconClasses[iconNumber - 1])
+                                   .Append(" text-secondary\" aria-hidden=\"true\"></i>");
                         }
 
-                        string[] arrManyName = dtr["MManyName"].ToString().Split('|');
-                        string tmpManagerName = "";
-                        if (arrManyName.Length == 7)
-                        {
-                            tmpManagerName = this.GetLangName(arrManyName[0], arrManyName[1],
-                                                                    arrManyName[2], arrManyName[3], arrManyName[4],
-                                                                    arrManyName[5], arrManyName[6], PreLang);
-                        }
-
-                        if (tmpManagerName.Length > 8)
-                        {
-                            tmpManagerName = tmpManagerName.Substring(0, 8) + "..";
-                        }
-
-                        string IconName = "";
-
-                        if (dtr["IconName"].ToString() == "1")
-                        {
-                            IconName = "<i class='fa fa-building text-secondary'></i>";
-                        }
-                        else if (dtr["IconName"].ToString() == "2")
-                        {
-                            IconName = "<i class='fa fa-address-book text-secondary'></i>";
-                        }
-                        else if (dtr["IconName"].ToString() == "3")
-                        {
-                            IconName = "<i class='fa fa-calendar text-secondary'></i>";
-                        }
-                        else if (dtr["IconName"].ToString() == "4")
-                        {
-                            IconName = "<i class='fa fa-car text-secondary'></i>";
-                        }
-                        else if (dtr["IconName"].ToString() == "5")
-                        {
-                            IconName = "<i class='fa fa-comments text-secondary'></i>";
-                        }
-                        else if (dtr["IconName"].ToString() == "6")
-                        {
-                            IconName = "<i class='fa fa-fax text-secondary'></i>";
-                        }
-                        else if (dtr["IconName"].ToString() == "7")
-                        {
-                            IconName = "<i class='fa fa-desktop text-secondary'></i>";
-                        }
-                        else if (dtr["IconName"].ToString() == "8")
-                        {
-                            IconName = "<i class='fa fa-microphone text-secondary'></i>";
-                        }
-                        else if (dtr["IconName"].ToString() == "9")
-                        {
-                            IconName = "<i class='fa fa-print text-secondary'></i>";
-                        }
-
-                        if (tmpCnt == 1)
-                        {
-                            tmpWeContent1 += "<li><a onclick=\"javascript:Main.Add('" + dtr["ListID"].ToString() + "')\" style=\"cursor:pointer\">";
-                            tmpWeContent1 += IconName;
-                            tmpWeContent1 += "<span>" + tmpTitle + "</span><span>" + this.resMng.GetString("Manager") + ":" + tmpManagerName + "</span>";
-                            tmpWeContent1 += "</span><input type=\"button\" class=\"btn btn-primary\" value=\"" + this.resMng.GetString("IconReserve") + "\"/></a></li>";
-
-                            /*
-                            tmpWeContent1 += "<li><a onclick=\"javascript:Main.Add('" + dtr["ListID"].ToString() + "')\" style=\"cursor:pointer\"><span class=\"thumb\">";
-                            tmpWeContent1 += "<img src=\"" + BaseImgPath + "/RM/rs_icon" + dtr["IconName"].ToString() + ".png\">";
-                            tmpWeContent1 += "</span> <span>" + tmpTitle + "</span><br><span>" + this.resMng.GetString("Manager") + ":";
-                            tmpWeContent1 += tmpManagerName + "</span><input type=\"button\" class=\"re_sbs\" value=\"" + this.resMng.GetString("IconReserve") + "\"/></a></li>";
-                            */
-                        }
-
-                        if (tmpCnt == 2)
-                        {
-                            tmpWeContent2 += "<li><a onclick=\"javascript:Main.Add('" + dtr["ListID"].ToString() + "')\" style=\"cursor:pointer\">";
-                            tmpWeContent2 += IconName;
-                            tmpWeContent2 += "<span>" + tmpTitle + "</span><span>" + this.resMng.GetString("Manager") + ":" + tmpManagerName + "</span>";
-                            tmpWeContent2 += "</span><input type=\"button\" class=\"btn btn-primary\" value=\"" + this.resMng.GetString("IconReserve") + "\"/></a></li>";
-                        }
-
-                        if (tmpCnt == 3)
-                        {
-                            tmpWeContent3 += "<li><a onclick=\"javascript:Main.Add('" + dtr["ListID"].ToString() + "')\" style=\"cursor:pointer\">";
-                            tmpWeContent3 += IconName;
-                            tmpWeContent3 += "<span>" + tmpTitle + "</span><span>" + this.resMng.GetString("Manager") + ":" + tmpManagerName + "</span>";
-                            tmpWeContent3 += "</span><input type=\"button\" class=\"btn btn-primary\" value=\"" + this.resMng.GetString("IconReserve") + "\"/></a></li>";
-                        }
-
-                        if (tmpCnt == 4)
-                        {
-                            tmpWeContent4 += "<li><a onclick=\"javascript:Main.Add('" + dtr["ListID"].ToString() + "')\" style=\"cursor:pointer\">";
-                            tmpWeContent4 += IconName;
-                            tmpWeContent4 += "<span>" + tmpTitle + "</span><span>" + this.resMng.GetString("Manager") + ":" + tmpManagerName + "</span>";
-                            tmpWeContent4 += "</span><input type=\"button\" class=\"btn btn-primary\" value=\"" + this.resMng.GetString("IconReserve") + "\"/></a></li>";
-                        }
+                        string manager = managerLabel + ":" + HttpUtility.HtmlEncode(managerName.ToReverseXSS());
+                        content.Append("<span title=\"").Append(title).Append("\">").Append(title).Append("</span>");
+                        content.Append("<span title=\"").Append(manager).Append("\">").Append(manager).Append("</span>");
+                        content.Append("<div class=\"btn btn-primary\">")
+                               .Append(reserveLabel).Append("</div></a></li>");
                     }
                 }
             }
 
-            if (tmpCnt == 1)
-            {
-                tmpWeContent2 = tmpWeContent1;
-                tmpWeContent3 = tmpWeContent1;
-                tmpWeContent4 = tmpWeContent1;
-            }
-            else if (tmpCnt == 2)
-            {
-                tmpWeContent3 = tmpWeContent1;
-                tmpWeContent4 = tmpWeContent2;
-            }
-            else if (tmpCnt == 3)
-            {
-                tmpWeContent4 = tmpWeContent2;
-            }
-
-            if (tmpCnt == 0)
-            {
-                DAL.List dalList = new DAL.List();
-                var dtrList = dalList.GetTopList(CurrentUserInfo.CompanyID);
-
-                if (dtrList != null)
-                {
-                    if (dtrList.HasRows)
-                    {
-                        while (dtrList.Read())
-                        {
-                            tmpCnt += 1;
-                            string tmpTitle = dtrList["Title"].ToString().ToReverseXSS();
-                            if (tmpTitle.Length > 8)
-                            {
-                                tmpTitle = tmpTitle.Substring(0, 8) + "..";
-                            }
-
-                            string[] arrManyName = dtrList["MManyName"].ToString().Split('|');
-                            string tmpManagerName = "";
-                            if (arrManyName.Length == 7)
-                            {
-                                tmpManagerName = this.GetLangName(arrManyName[0], arrManyName[1],
-                                                                        arrManyName[2], arrManyName[3], arrManyName[4],
-                                                                        arrManyName[5], arrManyName[6], PreLang);
-                            }
-
-                            if (tmpManagerName.Length > 8)
-                            {
-                                tmpManagerName = tmpManagerName.Substring(0, 8) + "..";
-                            }
-
-                            string IconNameE = "";
-
-                            if (dtrList["IconName"].ToString() == "1")
-                            {
-                                IconNameE = "<i class='fa fa-building text-secondary'></i>";
-                            }
-                            else if (dtrList["IconName"].ToString() == "2")
-                            {
-                                IconNameE = "<i class='fa fa-address-book text-secondary'></i>";
-                            }
-                            else if (dtrList["IconName"].ToString() == "3")
-                            {
-                                IconNameE = "<i class='fa fa-calendar text-secondary'></i>";
-                            }
-                            else if (dtrList["IconName"].ToString() == "4")
-                            {
-                                IconNameE = "<i class='fa fa-car text-secondary'></i>";
-                            }
-                            else if (dtrList["IconName"].ToString() == "5")
-                            {
-                                IconNameE = "<i class='fa fa-comments text-secondary'></i>";
-                            }
-                            else if (dtrList["IconName"].ToString() == "6")
-                            {
-                                IconNameE = "<i class='fa fa-fax text-secondary'></i>";
-                            }
-                            else if (dtrList["IconName"].ToString() == "7")
-                            {
-                                IconNameE = "<i class='fa fa-desktop text-secondary'></i>";
-                            }
-                            else if (dtrList["IconName"].ToString() == "8")
-                            {
-                                IconNameE = "<i class='fa fa-microphone text-secondary'></i>";
-                            }
-                            else if (dtrList["IconName"].ToString() == "9")
-                            {
-                                IconNameE = "<i class='fa fa-print text-secondary'></i>";
-                            }
-
-                            if (tmpCnt == 1)
-                            {
-                                tmpWeContent1 += "<li><a onclick=\"javascript:Main.Add('" + dtrList["ListID"].ToString() + "')\" style=\"cursor:pointer\">";
-                                tmpWeContent1 += IconNameE;
-                                tmpWeContent1 += "<span>" + tmpTitle + "</span><span>" + this.resMng.GetString("Manager") + ":" + tmpManagerName + "</span>";
-                                tmpWeContent1 += "</span><input type=\"button\" class=\"btn btn-primary\" value=\"" + this.resMng.GetString("IconReserve") + "\"/></a></li>";
-
-                                /*
-                                tmpWeContent1 += "<li><a onclick=\"javascript:Main.Add('" + dtrList["ListID"].ToString() + "')\" style=\"cursor:pointer\"><span class=\"thumb\">";
-                                tmpWeContent1 += "<img src=\"" + BaseImgPath + "/RM/rs_icon" + dtrList["IconName"].ToString() + ".png\">";
-                                tmpWeContent1 += "</span> <span>" + tmpTitle + "</span><br><span>" + this.resMng.GetString("Manager") + ":";
-                                tmpWeContent1 += tmpManagerName + "</span><input type=\"button\" class=\"re_sbs\" value=\"" + this.resMng.GetString("IconReserve") + "\"/></a></li>";
-                                */
-                            }
-
-                            if (tmpCnt == 2)
-                            {
-                                tmpWeContent2 += "<li><a onclick=\"javascript:Main.Add('" + dtrList["ListID"].ToString() + "')\" style=\"cursor:pointer\">";
-                                tmpWeContent2 += IconNameE;
-                                tmpWeContent2 += "<span>" + tmpTitle + "</span><span>" + this.resMng.GetString("Manager") + ":" + tmpManagerName + "</span>";
-                                tmpWeContent2 += "</span><input type=\"button\" class=\"btn btn-primary\" value=\"" + this.resMng.GetString("IconReserve") + "\"/></a></li>";
-                            }
-
-                            if (tmpCnt == 3)
-                            {
-                                tmpWeContent3 += "<li><a onclick=\"javascript:Main.Add('" + dtrList["ListID"].ToString() + "')\" style=\"cursor:pointer\">";
-                                tmpWeContent3 += IconNameE;
-                                tmpWeContent3 += "<span>" + tmpTitle + "</span><span>" + this.resMng.GetString("Manager") + ":" + tmpManagerName + "</span>";
-                                tmpWeContent3 += "</span><input type=\"button\" class=\"btn btn-primary\" value=\"" + this.resMng.GetString("IconReserve") + "\"/></a></li>";
-                            }
-
-                            if (tmpCnt == 4)
-                            {
-                                tmpWeContent4 += "<li><a onclick=\"javascript:Main.Add('" + dtrList["ListID"].ToString() + "')\" style=\"cursor:pointer\">";
-                                tmpWeContent4 += IconNameE;
-                                tmpWeContent4 += "<span>" + tmpTitle + "</span><span>" + this.resMng.GetString("Manager") + ":" + tmpManagerName + "</span>";
-                                tmpWeContent4 += "</span><input type=\"button\" class=\"btn btn-primary\" value=\"" + this.resMng.GetString("IconReserve") + "\"/></a></li>";
-                            }
-                        }
-                    }
-                }
-
-                if (tmpCnt == 1)
-                {
-                    tmpWeContent2 = tmpWeContent1;
-                    tmpWeContent3 = tmpWeContent1;
-                    tmpWeContent4 = tmpWeContent1;
-                }
-                else if (tmpCnt == 2)
-                {
-                    tmpWeContent3 = tmpWeContent1;
-                    tmpWeContent4 = tmpWeContent2;
-                }
-                else if (tmpCnt == 3)
-                {
-                    tmpWeContent4 = tmpWeContent2;
-                }
-            }
-
-            WeContent = tmpWeContent1 + tmpWeContent2 + tmpWeContent3 + tmpWeContent4;
+            ResourceListContent = content.ToString();
         }
 
         /// <summary>
@@ -889,7 +671,7 @@ namespace Zeospace.DeskPlus.RM.Web.Home
 
         #region (프로퍼티)
 
-        public string WeContent { get; set; }
+        protected string ResourceListContent { get; private set; }
 
         #endregion
 

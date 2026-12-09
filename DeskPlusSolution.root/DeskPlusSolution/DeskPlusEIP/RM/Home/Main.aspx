@@ -11,6 +11,12 @@
     <link rel="stylesheet" type="text/css" href="<%=BaseCssPath%>/Func_Home.css" /><link rel="stylesheet" type="text/css" href="<%=CssPath%>/Func_Home.css" />   
     <link rel="stylesheet" type="text/css" href="<%=BaseCssPath%>/Func_Res.css" /><link rel="stylesheet" type="text/css" href="<%=CssPath%>/Func_Res.css" /> 
     <link rel="stylesheet" type="text/css" href="/DeskPlusEIP/Html/Js/JModal/DeskPlusModal.css" />
+    <style type="text/css">
+        .fixed_img_col a > span {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+    </style>
     <script type="text/javascript" src="/DeskPlusEIP/Html/Js/jQuery/jquery.js"></script>
     <script type="text/javascript" src="/DeskPlusEIP/Html/Js/jQuery/jquery.common.js"></script>        
     <script type="text/javascript" src="/DeskPlusEIP/Html/Js/jQuery/jquery.url.js"></script>
@@ -71,12 +77,16 @@
                         <tr>
                             <td>
                                <div class="RH_t_a">
-                                  <div class="l_tit"><span><%=GetResource("BeforeReserve") %></span></div>
-                                    <div class="fixed_img_col">
-                                        <ul>
-                                        <%=WeContent%>
-                                        </ul>
-                                     </div>
+                                  <div class="l_tit"><span><%=GetResource("ResourcesList") %></span></div>
+                                  <% if (string.IsNullOrEmpty(ResourceListContent)) { %>
+                                      <p><%: GetResource("HomeNoReserve") %></p>
+                                  <% } else { %>
+                                      <div class="fixed_img_col">
+                                          <ul>
+                                              <%=ResourceListContent%>
+                                          </ul>
+                                      </div>
+                                  <% } %>
                                </div>
                             </td>
                             <td class="r_tb_td" align="right">
