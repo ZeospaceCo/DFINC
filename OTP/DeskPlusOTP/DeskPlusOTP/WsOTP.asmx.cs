@@ -2,6 +2,9 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.Design;
+using System.Configuration;
+using System.Web.Configuration;
+using System.Web.Hosting;
 using System.Data.SqlClient;
 using System.Data;
 using System.Linq;
@@ -21,8 +24,6 @@ namespace DeskPlusOTP
     [System.Web.Script.Services.ScriptService]
     public class WsOTP : System.Web.Services.WebService
     {
-        //string con = "Data Source=ZEOSPACE-20;Initial Catalog=SiteDIEIP51;Persist Security Info=True;User ID=deskpluseip;Password=deskplus";
-        string con = "Data Source=.;Initial Catalog=DeskPlusEIP;Persist Security Info=True;User ID=deskpluseip;Password=Desk+e1p_20261008";
 
          /// <summary>
          /// 
@@ -43,19 +44,20 @@ namespace DeskPlusOTP
 
                 if (isValid)
                 {
-                    using (var cn = new SqlConnection(con))
+                    using (var cn = CreateConnection())
                     {
                         var cmd = new SqlCommand("DP_ACC_User_UpdOTP", cn);
                         cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.Add("@CompanyID", SqlDbType.Int).Value = companyID;
-                        cmd.Parameters.Add("@LoginID", SqlDbType.NVarChar, 50).Value = loginID; ;
+                        cmd.Parameters.Add("@LoginID", SqlDbType.NVarChar, 50).Value = loginID;
                         cmd.Parameters.Add("@OTP", SqlDbType.NVarChar, 100).Value = base32Secret;
                         cn.Open();
 
                         cmd.ExecuteNonQuery();
                     }
 
-                    return "1";
+                    string registeredSecret = GetRegisteredSecret(companyID, loginID);
+                    return string.Equals(registeredSecret, base32Secret, StringComparison.Ordinal) ? "1" : "3";
                 }
 
                 return "2";
@@ -75,24 +77,10 @@ namespace DeskPlusOTP
         [System.Web.Script.Services.ScriptMethod(UseHttpGet = false)]
         public string ConfirmGetOTP(int companyID, string loginID, string random)
         {
-            string base32Secret = "";
-
             try
             {
-                DataTableReader dtr = GetOTP(companyID, loginID);
-
-                if (dtr != null)
-                {
-                    if (dtr.HasRows)
-                    {
-                        while (dtr.Read())
-                        {
-                            base32Secret = dtr["OTP"].ToString();
-                        }
-                    }
-                }
-
-                if (String.IsNullOrEmpty(base32Secret))
+                string base32Secret = GetRegisteredSecret(companyID, loginID);
+                if (string.IsNullOrWhiteSpace(base32Secret))
                 {
                     return "3";
                 }
@@ -104,24 +92,7 @@ namespace DeskPlusOTP
                 // 코드 검증
                 var isValid = totp.VerifyTotp(random, out long timeStepMatched, VerificationWindow.RfcSpecifiedNetworkDelay);
 
-                if (isValid)
-                {
-                    using (var cn = new SqlConnection(con))
-                    {
-                        var cmd = new SqlCommand("DP_ACC_User_UpdOTP", cn);
-                        cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.Parameters.Add("@CompanyID", SqlDbType.Int).Value = companyID;
-                        cmd.Parameters.Add("@LoginID", SqlDbType.NVarChar, 50).Value = loginID; ;
-                        cmd.Parameters.Add("@OTP", SqlDbType.NVarChar, 100).Value = base32Secret;
-                        cn.Open();
-
-                        cmd.ExecuteNonQuery();
-                    }
-
-                    return "1";
-                }
-
-                return "2";
+                return isValid ? "1" : "2";
             }
             catch (Exception ex)
             {
@@ -130,6 +101,14 @@ namespace DeskPlusOTP
             }
         }
 
+
+        internal string GetRegisteredSecret(int companyID, string loginID)
+        {
+            using (DataTableReader reader = GetOTP(companyID, loginID))
+            {
+                return reader.Read() ? reader["OTP"].ToString() : null;
+            }
+        }
 
         /// <summary>
         /// 
@@ -141,7 +120,7 @@ namespace DeskPlusOTP
         {
             string sqlQuery = "SELECT OTP FROM DP_ACC_User WHERE CompanyID = @CompanyID AND loginID = @LoginID AND ActiveUser=1";           
 
-            using (var cn = new SqlConnection(con))
+            using (var cn = CreateConnection())
             {
                 var cmd = new SqlCommand(sqlQuery, cn);
                 cmd.CommandType = CommandType.Text;
@@ -157,6 +136,18 @@ namespace DeskPlusOTP
                     return dt.CreateDataReader();
                 }
             }
+        }
+
+        private static SqlConnection CreateConnection()
+        {
+            var configuration = WebConfigurationManager.OpenWebConfiguration("/DeskPlusEIP", HostingEnvironment.SiteName);
+            var settings = configuration.ConnectionStrings.ConnectionStrings["SQLConnSolution"];
+            if (settings == null || string.IsNullOrWhiteSpace(settings.ConnectionString))
+            {
+                throw new ConfigurationErrorsException("SQLConnSolution is missing from the DeskPlusEIP configuration.");
+            }
+
+            return new SqlConnection(settings.ConnectionString);
         }
     }
 }

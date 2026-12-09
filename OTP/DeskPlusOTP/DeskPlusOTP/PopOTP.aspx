@@ -13,17 +13,20 @@
         var loginID = "<%=loginID%>";
 
     </script>
-    <script type="text/javascript" src="PopOTP.js?v=3"></script>
+    <script type="text/javascript" src="PopOTP.js?v=6"></script>
 </head>
 <body>  
     <form id="form1" runat="server">
     <div class="layer_popup">
-    <div class="inside">
+    <div class="inside" id="otpModalContent" data-modal-width="400" style="box-sizing:border-box; min-height:0; height:auto;">
         <div class="popup_header">
             <h1>구글 OTP 인증</h1>            
         </div>
         <div class="dotLine"></div>
-        <div class="popup_layout_style3" style="min-height:250px;height:245px;">
+        <div class="popup_layout_style3" style="min-height:0; height:auto;">
+            <% if (!string.IsNullOrEmpty(StatusMessage)) { %>
+            <p role="alert"><%: StatusMessage %></p>
+            <% } else { %>
             <table class="table_typeB" border="0" style="width:98%;" > 
 		    <caption></caption>
 		    <colgroup>
@@ -33,14 +36,15 @@
 		    <tbody>
             <tr>
                 <th>OTP 6자리</th>
-                <td><asp:TextBox ID="tbRandom" TabIndex="1" class="form-control" runat="server" placeholder="6자리 입력"></asp:TextBox></td>
+                <td><asp:TextBox ID="tbRandom" TabIndex="1" class="form-control" runat="server" placeholder="6자리 입력" autofocus="autofocus"></asp:TextBox></td>
             </tr>
             <tr>
                 <th>OTP 확인</th>
-                <td><input type="button" value="OTP확인" id="btnOTP" class="btn btn-lg btn-primary btn-block"  /></td>
+                <td><input type="button" value="OTP확인" id="btnOTP" class="btn btn-lg btn-primary btn-block" /></td>
              </tr>
             </tbody>
             </table>
+            <% } %>
         </div>
     </div>    
     </div>

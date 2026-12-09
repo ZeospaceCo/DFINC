@@ -43,8 +43,16 @@ OTP.UpdOTP = function () {
 OTP.SuccessOTP = function (data, status) {
 
     if (data.d == "1") {
-        alert("등록이 완료되었습니다");
-        self.close();
+        if (window.frameElement && window.frameElement.id === "zeoModalIfrm") {
+            window.parent.disablePopup();
+        }
+        else {
+            alert("등록이 완료되었습니다");
+            window.close();
+        }
+    }
+    else if (data.d == "3") {
+        alert("OTP 등록을 완료하지 못했습니다. 잠시 후 다시 시도해주세요.");
     }
     else {
         alert("입력값이 일치하지 않습니다");

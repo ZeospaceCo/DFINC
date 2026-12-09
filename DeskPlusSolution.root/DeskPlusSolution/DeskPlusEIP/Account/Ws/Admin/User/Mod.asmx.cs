@@ -183,17 +183,23 @@ namespace Zeospace.DeskPlus.Account.Web.Ws.Admin.User
         {
             try
             {
+                if (!Base.BasePageAccountAdmin.CanManageUsers(CurrentUserInfo)) return false;
+
                 SetDecryptString(p);
 
                 int userID = GetDecryptParam("userID", "0").ToNumber<int>();
 
+                if (userID <= 0) return false;
+
+                int companyID = CurrentUserInfo.CompanyID;
                 DAL.User dal = new DAL.User();
-                return dal.DelOTP(CurrentUserInfo.CompanyID, userID);
+                UserInfo user = dal.GetUserInfo(companyID, userID, false, false).FirstOrDefault();
+                return user != null && Base.OtpRegistration.Reset(companyID, user.LogInID);
             }
             catch (Exception ex)
             {
                 Zeospace.DeskPlus.Base.ApplicationFrameworks.Exceptions.AppException.WriteException("DelOTP : " + ex.Message);
-                throw;
+                return false;
             }
         }
     }

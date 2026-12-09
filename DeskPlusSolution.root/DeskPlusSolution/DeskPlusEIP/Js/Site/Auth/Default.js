@@ -33,10 +33,8 @@ $(function () {
             Default.SearchPassword();
         });
 
-        $("#Otp").click(function (e) {
-            e.preventDefault();
-            Default.SetOTP();            
-        });
+        $("#zeoModalIfrm").on("load", Default.ResizeOTPModal);
+        $(window).on("resize", Default.ResizeOTPModal);
 
         /*
         if (top.opener) {
@@ -157,15 +155,13 @@ Default.CheckDate = function () {
 작성목적 : 패스워드 날짜 문제 없을 경우, 인증 처리
 ***************************************************/
 Default.SuccessCheckDate = function (data, status) {
-    var response = data.d;
-
-    var rtnV = response.split("^")[0];
-    OTPYN = response.split("^")[1];
+    var response = data.d.split("^");
+    var rtnV = response[0];
 
     if (rtnV == "1") {
-        if (OTPYN == "N") {
+        if (response[1] == "N") {
             __doPostBack("lbtnSubmit", "");
-            return true; ;
+            return true;
         }
         else {
             Default.LoadOTP();
@@ -322,60 +318,7 @@ Default.SearchPassword = function () {
 };
 
 
-/**************************************************************************************************************/
-Default.SetOTP = function () {
-
-    var validator = new Validator($("#form1"));
-    validator.checkRequired("tbLoginID", "로그인아이디를 입력해주세요", true);
-    validator.checkRequired("tbPassword", "비밀번호를 입력해주세요", true);
-
-    if (!validator.validate()) return false;
-
-    var cid = $("#ddlCompany").val();
-    var id = $("#tbLoginID").val();
-    var pwd = $("#tbPassword").val();
-
-    var url = "/DeskPlusEIP/Ws/Site/Auth/Default.asmx/GetOTP";
-    var data = "{companyID : '" + cid + "',loginID : '" + id + "',password : '" + pwd + "'}";
-    var success = eval("Default.SuccessSetOTP");
-    AjaxService(url, data, success);
-}
-
-/**************************************************************************************************************/
-Default.SuccessSetOTP = function (data, status) {
-
-    if (data.d > 0) {
-
-        var cid = $("#ddlCompany").val();
-        var id = $("#tbLoginID").val();
-
-        ParamArray = {
-            'cID': cid,
-            'lID': id
-        };
-        CallEncryptLogin(CallGetParam());
-        var url = "/DeskPlusOTP/OTP.aspx";
-
-        PopupWinOpen(url, "p=" + GetEncryptValue, "OTP", 550, 400);
-
-    }
-    else if (data.d == -1) {
-        alert("해당 사용자가 없습니다. \n로그인아이디 & 비밀번호를 확인 부탁드립니다");
-        return;
-    }
-    else if (data.d == -2) {
-        alert("해당 사용자의 부서가 없습니다. \n관리자에게 문의 부탁드립니다.");
-        return;
-    }
-    else if (data.d == -3) {
-        alert("OTP가 이미 등록되어 있습니다");
-        return;
-    }
-}
-
-/**************************************************************************************************************/
 Default.LoadOTP = function () {
-
     var cid = $("#ddlCompany").val();
     var id = $("#tbLoginID").val();
 
@@ -383,18 +326,54 @@ Default.LoadOTP = function () {
         'cID': cid,
         'lID': id
     };
+    GetEncryptValue = "";
     CallEncryptLogin(CallGetParam());
-    var url = "/DeskPlusOTP/PopOTP.aspx";
+    if (!GetEncryptValue) return;
 
-    PopupWinOpen(url, "p=" + GetEncryptValue, "PopOTP", 550, 300);
+    var url = "/DeskPlusOTP/PopOTP.aspx?p=" + GetEncryptValue;
+    var viewport = document.documentElement;
+    var width = Math.max(1, Math.min(550, viewport.clientWidth - 24));
+    var height = Math.max(1, Math.min(400, viewport.clientHeight - 24));
+
+    PopupWin(width, height, url, "", "", true);
+}
+
+Default.ResizeOTPModal = function () {
+    if (popupStatus !== 1) return;
+
+    var frame = document.getElementById("zeoModalIfrm");
+    var content = frame && frame.contentDocument && frame.contentDocument.getElementById("otpModalContent");
+    if (!content) return;
+
+    var viewport = document.documentElement;
+    var width = Math.max(1, Math.min(Number(content.getAttribute("data-modal-width")), viewport.clientWidth - 24));
+    var modal = $("#zeoModalContact");
+    modal.add(frame).width(width);
+
+    content.style.maxHeight = "none";
+    content.style.overflow = "visible";
+    var bounds = content.getBoundingClientRect();
+    var top = Math.max(0, bounds.top);
+    var contentBottom = Math.ceil(top + Math.max(bounds.height, content.scrollHeight));
+    var maxHeight = Math.max(1, viewport.clientHeight - 24);
+    var height = Math.min(contentBottom + 20, maxHeight);
+
+    if (contentBottom > height) {
+        content.style.maxHeight = Math.max(1, Math.floor(height - top - 8)) + "px";
+        content.style.overflow = "auto";
+    }
+
+    modal.add(frame).height(height);
+    modal.center();
 }
 
 
 function RetunOTP(_rtn) {
 
     if (_rtn == "1") {
+        disablePopup();
         __doPostBack("lbtnSubmit", "");
-        return true; ;
+        return true;
     }
     else if (_rtn == "2") {
         alert("구글 OTP 인증이 되지 않았습니다");

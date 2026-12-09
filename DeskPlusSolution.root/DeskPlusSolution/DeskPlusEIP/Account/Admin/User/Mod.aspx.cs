@@ -143,6 +143,7 @@ namespace Zeospace.DeskPlus.Account.Web.Admin.User
             Zeospace.DeskPlus.Account.DAL.User biz = new DAL.User();
             //관리 인사에는 비활성화 한 사용자도 보여야 한다.
             List<UserInfo> al = biz.GetUserInfo(CurrentUserInfo.CompanyID, UserID, false, false);
+            cbtnOTP.Visible = false;
 
             foreach (UserInfo be in al)
             {
@@ -200,17 +201,19 @@ namespace Zeospace.DeskPlus.Account.Web.Admin.User
                 ctbAuthEmail.Text = be.AuthEmail.ToString();
 
                 LoadPhotoSeal(be.PhotoImage, be.SealImage);
-
-                if (String.IsNullOrEmpty(be.OTP))
-                {
-                    cbtnOTP.Visible = false;
-                }
-                else
-                {
-                    cbtnOTP.Visible = true;
-                }
-
                 cbxOTPYN.Checked = (be.OTPYN == "Y") ? true : false;
+            }
+
+            if (al.Count > 0 && CanManageUsers(CurrentUserInfo))
+            {
+                try
+                {
+                    cbtnOTP.Visible = Base.OtpRegistration.Exists(CurrentUserInfo.CompanyID, al[0].LogInID);
+                }
+                catch (Exception ex)
+                {
+                    Zeospace.DeskPlus.Base.ApplicationFrameworks.Exceptions.AppException.WriteException("OTP registration lookup : " + ex.Message);
+                }
             }
 
             Zeospace.DeskPlus.Account.DAL.UserEnvironment dalEnv = new DAL.UserEnvironment();

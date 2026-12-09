@@ -1,7 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Data.SqlClient;
-using System.Data;
 using System.Drawing;
 using System.IO;
 using System.Linq;
@@ -10,7 +8,6 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Windows.Controls;
 using System.Windows.Input;
-using OtpNet;
 using QRCoder;
 using System.Runtime.Remoting.Messaging;
 using System.Xml.Linq;
@@ -40,78 +37,17 @@ namespace DeskPlusOTP
         /// </summary>
         private void GetOTP()
         {
-            string companyID = GetDecryptParam("cID", "0");
-            string loginID = GetDecryptParam("lID", "");
-            string otp = GetDecryptParam("otp", "");
-            string base32Secret = "";
-
-            DataTableReader dtr = GetOTP(companyID, loginID);
-
-            if (dtr != null)
-            {
-                if (dtr.HasRows)
-                {
-                    while (dtr.Read())
-                    {
-                        base32Secret = dtr["OTP"].ToString();
-                    }
-                }
-            }
-
-            if (!String.IsNullOrEmpty(base32Secret))
-            {
-                // TOTP 생성
-                byte[] decodedKey = Base32Encoding.ToBytes(base32Secret);
-                var totp = new Totp(decodedKey);
-
-                // 코드 검증
-                var isValid = totp.VerifyTotp(otp, out long timeStepMatched, VerificationWindow.RfcSpecifiedNetworkDelay);
-
-                if (isValid)
-                {
-                    rtn = "1";
-                }
-                else
-                {
-                    rtn = "2";
-                }
-            }
-            else
+            int companyID;
+            if (!int.TryParse(GetDecryptParam("cID", "0"), out companyID))
             {
                 rtn = "3";
+                return;
             }
+
+            string loginID = GetDecryptParam("lID", "");
+            string otp = GetDecryptParam("otp", "");
+            rtn = new WsOTP().ConfirmGetOTP(companyID, loginID, otp);
         }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="_companyID"></param>
-        /// <param name="_loginID"></param>
-        /// <returns></returns>
-        public DataTableReader GetOTP(string _companyID, string _loginID)
-        {
-            string sqlQuery = "SELECT OTP FROM DP_ACC_User WHERE CompanyID = @CompanyID AND loginID = @LoginID AND ActiveUser=1";
-            //string con = "Data Source=ZEOSPACE-20;Initial Catalog=SiteDIEIP51;Persist Security Info=True;User ID=deskpluseip;Password=deskplus";
-            string con = "Data Source=newdbsvr,44733;Initial Catalog=DeskPlusEIP;Persist Security Info=True;User ID=deskpluseip;Password=desk+e1p_20220706";
-
-            using (var cn = new SqlConnection(con))
-            {
-                var cmd = new SqlCommand(sqlQuery, cn);
-                cmd.CommandType = CommandType.Text;
-
-                cmd.Parameters.Add("@CompanyID", SqlDbType.Int).Value = _companyID;
-                cmd.Parameters.Add("@LogInID", SqlDbType.NVarChar, 50).Value = _loginID;
-                cn.Open();
-
-                using (SqlDataAdapter da = new SqlDataAdapter(cmd))
-                {
-                    DataTable dt = new DataTable();
-                    da.Fill(dt);
-                    return dt.CreateDataReader();
-                }
-            }
-        }
-
 
         /// <summary>
         /// 

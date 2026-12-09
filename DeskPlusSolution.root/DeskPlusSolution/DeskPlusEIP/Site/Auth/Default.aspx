@@ -51,7 +51,6 @@
         var R_NoAuthEmail = "<%=GetResource("NoAuthEmail")%>"   
         var R_PasswordOver = "<%=GetResource("PasswordOver")%>"   
         var MaxCnt = "<%=MaxCnt %>";       
-        var OTPYN = "";
     </script>   
     <script type="text/javascript">
         JsCall("../../Js/Site/Auth/Default.js");
@@ -111,7 +110,6 @@
                           <label><asp:CheckBox ID="chkCompany" TabIndex="6" runat="server" Visible="true"></asp:CheckBox><%=GetResource("SaveCompany")%> </label>
                         </div>                        
                         <input type="submit" value="<%=GetResource("Login")%>" id="Submit1" class="btn btn-lg btn-primary btn-block"  />
-                        <input type="button" value="OTP등록" id="Otp" class="btn btn-lg btn-primary btn-block"  /> 
                         
                         <div style="display:none">
                           <asp:LinkButton ID="lbtnSubmit" OnClick="lbtnSubmit_Click" runat="server"></asp:LinkButton>

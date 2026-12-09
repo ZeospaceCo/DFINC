@@ -27,6 +27,7 @@ namespace DeskPlusOTP
         public string rtn = string.Empty;
         public string companyID = string.Empty;
         public string loginID = string.Empty;
+        public string StatusMessage { get; private set; }
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -34,6 +35,39 @@ namespace DeskPlusOTP
             {
                 SetDecryptString();
                 LoadParam();
+                CheckRegistration();
+            }
+        }
+
+        private void CheckRegistration()
+        {
+            int accountCompanyID;
+            if (!int.TryParse(companyID, out accountCompanyID) || string.IsNullOrWhiteSpace(loginID))
+            {
+                StatusMessage = "로그인 정보를 확인한 뒤 다시 시도해주세요.";
+                return;
+            }
+
+            string registeredSecret;
+            try
+            {
+                registeredSecret = new WsOTP().GetRegisteredSecret(accountCompanyID, loginID);
+            }
+            catch (Exception ex)
+            {
+                WsException.WriteException("CheckRegistration : " + ex);
+                StatusMessage = "OTP 등록 상태를 확인하지 못했습니다. 잠시 후 다시 시도해주세요.";
+                return;
+            }
+
+            if (registeredSecret == null)
+            {
+                StatusMessage = "OTP 서비스에서 계정을 확인하지 못했습니다. 관리자에게 문의해주세요.";
+            }
+            else if (string.IsNullOrWhiteSpace(registeredSecret))
+            {
+                Response.Redirect("OTP.aspx?p=" + HttpUtility.UrlEncode(GetParm("p", "")), false);
+                Context.ApplicationInstance.CompleteRequest();
             }
         }
 

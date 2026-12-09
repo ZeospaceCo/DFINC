@@ -354,6 +354,7 @@
     <Compile Include="Base\BaseWSAccount.cs">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="Base\OtpRegistration.cs" />
     <Compile Include="Common\AccountInfo.aspx.cs">
       <DependentUpon>AccountInfo.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>

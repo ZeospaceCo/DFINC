@@ -98,17 +98,7 @@ namespace Zeospace.DeskPlus.Account.Web.Base
         /// </summary>
         private void GetAccessAuth()
         {
-            AccessAuth = false;
-
-            bool isRoleAdmin = CurrentUserInfo.IsInRole("admin");           // 시스템관리자
-            bool isRoleAccount = CurrentUserInfo.IsInRole("account");       // 인사관리자 (사용자/부서/직급 등)            
-            bool isRoleAccountExp = CurrentUserInfo.IsInRole("accountExp"); // 인사관리 - 사용자관리만
-            bool isRoleEmployee = CurrentUserInfo.IsInRole("Employee");     // 인사관리관리자	
-
-            if (CurrentUserInfo.IsSysAdmin || isRoleAdmin || isRoleAccount || isRoleAccountExp || isRoleEmployee)
-            {
-                AccessAuth = true;
-            }
+            AccessAuth = CanManageUsers(CurrentUserInfo);
 
             if (!AccessAuth)
             {
@@ -117,6 +107,11 @@ namespace Zeospace.DeskPlus.Account.Web.Base
             }
         }
 
+        internal static bool CanManageUsers(Zeospace.DeskPlus.Base.ApplicationFrameworks.Helper.Auth.UserInfo user)
+        {
+            return user != null && (user.IsSysAdmin || user.IsInRole("admin") || user.IsInRole("account")
+                || user.IsInRole("accountExp") || user.IsInRole("Employee"));
+        }
 
         /// <summary>
         /// 작성자 : 심재운
